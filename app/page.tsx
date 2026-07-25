@@ -129,8 +129,7 @@ export default function Home() {
                 <div>
                   <h3 className="text-2xl mb-2">Education</h3>
                   <p className="text-lg">
-                    Graduated with a B.S. in Math &amp; Computer Science from Washington University in St. Louis —
-                    now finishing up a Master's there too.
+                    Graduated with a B.S. in Math &amp; Computer Science from Washington University in St. Louis
                   </p>
                 </div>
               </CardContent>
@@ -146,7 +145,7 @@ export default function Home() {
                 <div className="flex gap-3">
                   <span className="text-2xl">▹</span>
                   <div>
-                    <p className="font-bold">Associate Product Manager Intern, Agentic Commerce — Salesforce</p>
+                    <p className="font-bold">Associate Product Manager, Agentic Commerce — Salesforce</p>
                     <p>Building agentic shopping experiences on the Agentforce Commerce team.</p>
                   </div>
                 </div>
@@ -165,7 +164,6 @@ export default function Home() {
                   <span className="text-2xl">▹</span>
                   <div>
                     <p className="font-bold">Math &amp; Computer Science — Washington University in St. Louis</p>
-                    <p>Graduated undergrad, now finishing a Master's.</p>
                   </div>
                 </div>
               </CardContent>
