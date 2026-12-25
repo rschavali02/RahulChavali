@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { WRITINGS } from "@/lib/writings"
 
 function Polaroid({
   src,
@@ -32,9 +33,17 @@ function Polaroid({
   )
 }
 
+function ExpLogo({ src, alt }: { src: string; alt: string }) {
+  return (
+    <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-md border border-border bg-card">
+      <Image src={src} alt={`${alt} logo`} fill className="object-contain p-1.5" sizes="48px" />
+    </div>
+  )
+}
+
 export default function Home() {
   return (
-    <main className="min-h-screen bg-background text-foreground">
+    <main className="relative z-10 min-h-screen text-foreground">
       <div className="container mx-auto px-4 py-12 max-w-4xl">
         {/* Header Section */}
         <div className="flex flex-col md:flex-row items-center md:items-start gap-8 mb-12">
@@ -51,18 +60,6 @@ export default function Home() {
           <div className="flex-1 text-center md:text-left">
             <h1 className="text-5xl mb-2">Hi there, I'm Rahul 👋</h1>
             <p className="text-2xl mb-4">I love building things, trying new things, and meeting new people</p>
-
-            <div className="flex flex-wrap gap-2 justify-center md:justify-start mb-6">
-              <Badge variant="outline" className="px-3 py-1 text-base border-foreground">
-                Builder
-              </Badge>
-              <Badge variant="outline" className="px-3 py-1 text-base border-foreground">
-                Product Person
-              </Badge>
-              <Badge variant="outline" className="px-3 py-1 text-base border-foreground">
-                Drummer
-              </Badge>
-            </div>
 
             <div className="flex gap-3 justify-center md:justify-start">
               <Button variant="outline" size="icon" asChild>
@@ -90,7 +87,7 @@ export default function Home() {
             <TabsTrigger value="about">About</TabsTrigger>
             <TabsTrigger value="experience">Experience</TabsTrigger>
             <TabsTrigger value="projects">Projects</TabsTrigger>
-            <TabsTrigger value="contact">Contact</TabsTrigger>
+            <TabsTrigger value="writing">Writing</TabsTrigger>
           </TabsList>
 
           <TabsContent value="about" className="mt-6">
@@ -100,9 +97,10 @@ export default function Home() {
               </CardHeader>
               <CardContent className="space-y-6">
                 <p className="text-lg">
-                  I'm a builder who loves working on products people actually enjoy using — currently doing that
-                  with voice AI and agents. Outside of building, I'm usually chasing a new hobby, watching the
-                  Chiefs or Manchester United, playing a card game, or enjoying the outdoors!
+                  I'm a builder who loves working on products people actually enjoy using — currently doing that as a
+                  forward deployed engineer at Ciridae, shipping voice agents that go straight into customers' hands.
+                  Outside of building, I'm usually chasing a new hobby, watching the Chiefs or Manchester United,
+                  playing a card game, or enjoying the outdoors!
                 </p>
 
                 <div className="flex flex-wrap justify-center gap-4 py-4">
@@ -129,7 +127,8 @@ export default function Home() {
                 <div>
                   <h3 className="text-2xl mb-2">Education</h3>
                   <p className="text-lg">
-                    Graduated with a B.S. in Math &amp; Computer Science from Washington University in St. Louis
+                    Graduated from Washington University in St. Louis in 2026 with a B.S. in Math &amp; Computer
+                    Science &mdash; in three years.
                   </p>
                 </div>
               </CardContent>
@@ -142,28 +141,60 @@ export default function Home() {
                 <CardTitle className="text-3xl">Experience</CardTitle>
               </CardHeader>
               <CardContent className="space-y-6 text-lg">
-                <div className="flex gap-3">
-                  <span className="text-2xl">▹</span>
+                <div className="flex items-start gap-4">
+                  <ExpLogo src="/logos/ciridae.png" alt="Ciridae" />
                   <div>
-                    <p className="font-bold">Associate Product Manager, Agentic Commerce — Salesforce</p>
-                    <p>Building agentic shopping experiences on the Agentforce Commerce team.</p>
-                  </div>
-                </div>
-                <div className="flex gap-3">
-                  <span className="text-2xl">▹</span>
-                  <div>
-                    <p className="font-bold">Voice AI Engineering &amp; Product Associate — Deepgram (YC16)</p>
+                    <p className="font-bold">Forward Deployed Engineer — Ciridae</p>
+                    <p className="text-base text-muted-foreground">Sept 2026 — now · San Francisco · backed by Accel, a16z and General Catalyst</p>
                     <p>
-                      About a year across the company: built new Voice AI + Agent tech on Deepgram Labs, and worked
-                      under the Chief Strategy Officer touching Applied Engineering, Product, GTM, Dev Experience,
-                      Strategy, and Sales Engineering along the way.
+                      Shipped a production voice agent for a smart-grid IoT company in a month — it now answers all
+                      1,000+ weekly calls, handles a quarter of them end to end, and cut reps&apos; intake questions by
+                      80%. Built the evals behind it (decision accuracy 85% → 97% across 1,000+ simulations), a call
+                      observability dashboard, and a self-serve policy studio that regression-tests every change
+                      against past calls before it goes live, with one-click rollback.
                     </p>
                   </div>
                 </div>
-                <div className="flex gap-3">
-                  <span className="text-2xl">▹</span>
+                <div className="flex items-start gap-4">
+                  <ExpLogo src="/logos/salesforce.svg" alt="Salesforce" />
                   <div>
-                    <p className="font-bold">Math &amp; Computer Science — Washington University in St. Louis</p>
+                    <p className="font-bold">Associate Product Manager Intern — Salesforce</p>
+                    <p className="text-base text-muted-foreground">Summer 2026 · Agentforce Commerce</p>
+                    <p>
+                      Led end-to-end delivery of a reviews/UGC shopping agent prototype, and built a unified analytics
+                      dashboard for 200+ customers. Presented AI-native prototyping to 100+ PMs cloud-wide.
+                    </p>
+                  </div>
+                </div>
+                <div className="flex items-start gap-4">
+                  <ExpLogo src="/logos/deepgram.png" alt="Deepgram" />
+                  <div>
+                    <p className="font-bold">Voice AI Engineering &amp; Product Associate — Deepgram (YC16)</p>
+                    <p className="text-base text-muted-foreground">May 2025 — May 2026</p>
+                    <p>
+                      A year across the company: engineered a natural-language flow builder for spinning up voice
+                      agents, wrote the skills, evals and guardrails behind them, and drove MVP demos that turned
+                      customer problems into shipped prototypes.
+                    </p>
+                  </div>
+                </div>
+                <div className="flex items-start gap-4">
+                  <ExpLogo src="/logos/washu.png" alt="McKelvey Fellowship at WashU" />
+                  <div>
+                    <p className="font-bold">President &amp; Founding Exec — McKelvey Fellowship</p>
+                    <p className="text-base text-muted-foreground">Dec 2024 — May 2026 · WashU</p>
+                    <p>
+                      Co-founded an organization of 60+ connecting WashU&apos;s engineering and builder ecosystem. Led a
+                      board including Jim McKelvey (co-founder, Square), Hal Barron (founder, Altos Labs), Maxine Clark
+                      (founder, Build-A-Bear) and Dev Bala (VP Product). Hosted a hackathon sponsored by 8VC and Meta.
+                    </p>
+                  </div>
+                </div>
+                <div className="flex items-start gap-4">
+                  <ExpLogo src="/logos/washu.png" alt="Washington University in St. Louis" />
+                  <div>
+                    <p className="font-bold">B.S. Math &amp; Computer Science — Washington University in St. Louis</p>
+                    <p className="text-base text-muted-foreground">Aug 2023 — May 2026 · finished in three years</p>
                   </div>
                 </div>
               </CardContent>
@@ -172,6 +203,28 @@ export default function Home() {
 
           <TabsContent value="projects" className="mt-6">
             <div className="grid gap-6 md:grid-cols-2">
+              <Card>
+                <CardHeader>
+                  <div className="flex justify-between items-start">
+                    <CardTitle>GFC Sim (Erevos)</CardTitle>
+                  </div>
+                  <CardDescription>Multi-agent voice + map simulator</CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <p>
+                    A simulator that lets Special Forces commanders rehearse high-stakes decisions against multi-agent
+                    voice and map scenarios. Flew to Fort Bragg to demo it to operators, and worked with ex-special
+                    forces to model how radio nets actually run.
+                  </p>
+                </CardContent>
+                <CardFooter>
+                  <div className="flex flex-wrap gap-2">
+                    <Badge variant="secondary">Founding Product Engineer</Badge>
+                    <Badge variant="secondary">Voice agents</Badge>
+                    <Badge variant="secondary">Simulation</Badge>
+                  </div>
+                </CardFooter>
+              </Card>
               <Card>
                 <CardHeader>
                   <div className="flex justify-between items-start">
@@ -197,7 +250,8 @@ export default function Home() {
                     <Badge variant="secondary">11Labs</Badge>
                     <Badge variant="secondary">Gemini</Badge>
                     <Badge variant="secondary">Browser Use</Badge>
-                    <Badge variant="secondary">Google DevFest Hackathon Winner</Badge>
+                    <Badge variant="secondary">Google DevFest Winner</Badge>
+                    <Badge variant="secondary">ElevenLabs Prize</Badge>
                   </div>
                 </CardFooter>
               </Card>
@@ -219,7 +273,7 @@ export default function Home() {
                 </CardContent>
                 <CardFooter>
                   <div className="flex flex-wrap gap-2">
-                    <Badge variant="secondary">20,000 impressions</Badge>
+                    <Badge variant="secondary">25,000+ impressions</Badge>
                     <Badge variant="secondary">AI</Badge>
                     <Badge variant="secondary">Typescript</Badge>
                     <Badge variant="secondary">Deepgram</Badge>
@@ -305,129 +359,43 @@ export default function Home() {
                 </CardFooter>
               </Card>
 
-              <Card>
-                <CardHeader>
-                  <div className="flex justify-between items-start">
-                    <CardTitle>Chalkboard.ai</CardTitle>
-                    <Button variant="ghost" size="icon" asChild>
-                      <Link href="https://github.com/rschavali02/Chalkboard.ai_" target="_blank">
-                        <ExternalLink className="h-4 w-4" />
-                      </Link>
-                    </Button>
-                  </div>
-                  <CardDescription>Python</CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <p>A study tool that transcribes YouTube/personal videos and creates customizable notes for any subject</p>
-                </CardContent>
-                <CardFooter>
-                  <div className="flex gap-2">
-                    <Badge variant="secondary">Llama3</Badge>
-                    <Badge variant="secondary">GroqCloud</Badge>
-                    <Badge variant="secondary">AssemblyAI</Badge>
-                    <Badge variant="secondary">LabLabAI Hackathon Finalist</Badge>
-                  </div>
-                </CardFooter>
-              </Card>
 
-              <Card>
-                <CardHeader>
-                  <div className="flex justify-between items-start">
-                    <CardTitle>Thrift3D</CardTitle>
-                    <Button variant="ghost" size="icon" asChild>
-                      <Link href="https://github.com/RSChavali23/HackWashu24" target="_blank">
-                        <ExternalLink className="h-4 w-4" />
-                      </Link>
-                    </Button>
-                  </div>
-                  <CardDescription>Python + Javascript</CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <p>Thrift3D transforms Clothing into interactive 3D models, enabling thrift stores to offer immersive online and VR shopping experiences.</p>
-                </CardContent>
-                <CardFooter>
-                  <div className="flex gap-2">
-                    <Badge variant="secondary">Flask</Badge>
-                    <Badge variant="secondary">Three.JS</Badge>
-                    <Badge variant="secondary">Mastercard API</Badge>
-                    <Badge variant="secondary">HackWashU Winner</Badge>
-                  </div>
-                </CardFooter>
-              </Card>
 
-              <Card>
-                <CardHeader>
-                  <div className="flex justify-between items-start">
-                    <CardTitle>Product Presentation</CardTitle>
-                    <Button variant="ghost" size="icon" asChild>
-                      <Link href="https://github.com/rschavali02/product-presentation" target="_blank">
-                        <ExternalLink className="h-4 w-4" />
-                      </Link>
-                    </Button>
-                  </div>
-                  <CardDescription>JavaScript</CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <p>An interactive web-based presentation platform for showcasing product ideas.</p>
-                </CardContent>
-                <CardFooter>
-                  <div className="flex gap-2">
-                    <Badge variant="secondary">JavaScript</Badge>
-                    <Badge variant="secondary">React</Badge>
-                    <Badge variant="secondary">UI/UX</Badge>
-                  </div>
-                </CardFooter>
-              </Card>
             </div>
           </TabsContent>
 
-          <TabsContent value="contact" className="mt-6">
+          <TabsContent value="writing" className="mt-6">
             <Card>
               <CardHeader>
-                <CardTitle className="text-3xl">Get In Touch</CardTitle>
+                <CardTitle className="text-3xl">Writing</CardTitle>
               </CardHeader>
-              <CardContent className="space-y-4">
-                <p className="text-lg">
-                  I'm always open to new opportunities, collaborations, or just a friendly chat about technology and
-                  innovation.
-                </p>
-
-                <div className="grid gap-2 text-lg">
-                  <div className="flex items-center gap-2">
-                    <Mail className="h-5 w-5 text-muted-foreground" />
-                    <Link href="mailto:rahul.chavali1@gmail.com" className="text-accent hover:underline">
-                      rahul.chavali1@gmail.com
+              <CardContent className="space-y-6">
+                {WRITINGS.length === 0 ? (
+                  <p className="text-lg text-muted-foreground">
+                    Nothing up yet &mdash; working on it. In the meantime you can find me on{" "}
+                    <Link href="https://www.linkedin.com/in/rahul-chavali/" target="_blank" className="text-accent hover:underline">
+                      LinkedIn
                     </Link>
-                  </div>
-
-                  <div className="flex items-center gap-2">
-                    <Github className="h-5 w-5 text-muted-foreground" />
-                    <Link
-                      href="https://github.com/rschavali02"
-                      target="_blank"
-                      className="text-accent hover:underline"
-                    >
-                      github.com/rschavali02
+                    .
+                  </p>
+                ) : (
+                  WRITINGS.map((w) => (
+                    <Link key={w.href} href={w.href} target={w.href.startsWith("http") ? "_blank" : undefined} className="block group">
+                      <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+                        <p className="text-2xl group-hover:text-accent transition-colors">{w.title}</p>
+                        <p className="text-base text-muted-foreground">
+                          {w.date}
+                          {w.readingTime ? ` · ${w.readingTime}` : ""}
+                        </p>
+                      </div>
+                      {w.blurb && <p className="text-lg text-muted-foreground mt-1">{w.blurb}</p>}
                     </Link>
-                  </div>
-
-                  <div className="flex items-center gap-2">
-                    <Linkedin className="h-5 w-5 text-muted-foreground" />
-                    <Link
-                      href="https://www.linkedin.com/in/rahul-chavali/"
-                      target="_blank"
-                      className="text-accent hover:underline"
-                    >
-                      linkedin.com/in/rahul-chavali
-                    </Link>
-                  </div>
-                </div>
+                  ))
+                )}
               </CardContent>
-              <CardFooter>
-                <Button className="w-full">Send Message</Button>
-              </CardFooter>
             </Card>
           </TabsContent>
+
         </Tabs>
 
         {/* Footer */}
