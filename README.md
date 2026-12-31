@@ -1,3 +1,3 @@
 # Rahul Chavali's Personal Website
 
-Build with Next.js and TailwindCSS
+Built with Next.js. Page content lives in `lib/content.ts`.
