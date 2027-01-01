@@ -7,7 +7,6 @@ export type Job = {
   role: string
   dates: string
   text: string[]
-  shipped?: string[]
 }
 
 export const JOBS: Job[] = [
@@ -17,11 +16,9 @@ export const JOBS: Job[] = [
     tags: ["Seed", "Accel, a16z, General Catalyst"],
     role: "Forward Deployed Engineer",
     dates: "Sept 2026 – now",
-    text: ["Diffusing AI into the mid-market.", "Things shipped include:"],
-    shipped: [
-      "Customer service voice agent for a smart-grid IoT company",
-      "Text/call agent that creates estimates and proposals for a national landscaping firm",
-      "Billing agent for a large restoration business",
+    text: [
+      "Diffusing AI into the mid-market.",
+      "Shipped a customer service voice agent for a smart-grid IoT company.",
     ],
   },
   {

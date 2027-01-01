@@ -73,13 +73,6 @@ export default function Home() {
                       {line}
                     </p>
                   ))}
-                  {job.shipped && (
-                    <ul className="bullets">
-                      {job.shipped.map((item) => (
-                        <li key={item}>{item}</li>
-                      ))}
-                    </ul>
-                  )}
                 </div>
               </li>
             ))}
