@@ -43,7 +43,7 @@ export default function Home() {
             and <Ext href="https://deepgram.com/">Deepgram</Ext>, and studied math and computer science at WashU.
           </p>
           <p>
-            Outside of building, I’m usually chasing a new hobby, watching the Chiefs or Manchester United, playing a
+            Outside of building, I’m usually <a href="#outside-of-work">chasing a new hobby</a>, watching the Chiefs or Manchester United, playing a
             card game, or enjoying the outdoors.
           </p>
         </div>
@@ -114,7 +114,7 @@ export default function Home() {
           </section>
         )}
 
-        <section>
+        <section id="outside-of-work">
           <h2>Outside of Work</h2>
           <div className="photos">
             {PHOTOS.map((photo) => (

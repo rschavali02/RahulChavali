@@ -314,6 +314,12 @@ aside .links {
 }
 section {
   margin-top: 64px;
+  scroll-margin-top: var(--top, 32px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 section > h2 {
   margin-bottom: 24px;
