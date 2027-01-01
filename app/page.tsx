@@ -31,7 +31,7 @@ export default function Home() {
             As <Ext href="http://www.incompleteideas.net/IncIdeas/BitterLesson.html">models get better and better</Ext>,
             I strongly believe the diffusion of AI and agents in actually useful ways is some of the most important work
             there is. I see the balance of letting people do more of the parts of the job they love and driving real
-            impact as the truly exciting part.
+            impact as truly exciting.
           </p>
           <p>
             Right now I’m a forward deployed engineer at{" "}
