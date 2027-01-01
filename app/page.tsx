@@ -1,5 +1,6 @@
 import type { ReactNode } from "react"
 import DrumMachine from "@/components/drum-machine"
+import ScrollLink from "@/components/scroll-link"
 import { JOBS, PHOTOS, PROJECTS } from "@/lib/content"
 import { WRITINGS } from "@/lib/writings"
 
@@ -43,7 +44,7 @@ export default function Home() {
             and <Ext href="https://deepgram.com/">Deepgram</Ext>, and studied math and computer science at WashU.
           </p>
           <p>
-            Outside of building, I’m usually <a href="#outside-of-work">chasing a new hobby</a>, watching the Chiefs or Manchester United, playing a
+            Outside of building, I’m usually <ScrollLink to="outside-of-work">chasing a new hobby</ScrollLink>, watching the Chiefs or Manchester United, playing a
             card game, or enjoying the outdoors.
           </p>
         </div>
@@ -114,7 +115,7 @@ export default function Home() {
           </section>
         )}
 
-        <section id="outside-of-work">
+        <section id="outside-of-work" tabIndex={-1}>
           <h2>Outside of Work</h2>
           <div className="photos">
             {PHOTOS.map((photo) => (

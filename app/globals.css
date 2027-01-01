@@ -315,6 +315,7 @@ aside .links {
 section {
   margin-top: 64px;
   scroll-margin-top: var(--top, 32px);
+  outline: none;
 }
 @media (prefers-reduced-motion: no-preference) {
   html {
